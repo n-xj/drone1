@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${edit} ? '编辑无人机' : '新建无人机'">表单</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/3.3.7/css/bootstrap.min.css}"/>
+</head>
+<body>
+<div th:replace="fragments/layout :: header"></div>
+<div class="container">
+    <h2 th:text="${edit} ? '编辑' : '新建'">保存</h2>
+    <form method="post" th:object="${form}" th:action="(${edit}) ? @{/drone/{id}(id=${droneId})} : @{/drone}">
+        <div class="form-group" th:unless="${edit}">
+            <p class="text-muted">保存时将自动生成 AI 属性（可在配置中关闭 mock/改为 HTTP 端点）。</p>
+        </div>
+        <div class="form-group" th:if="${edit}">
+            <div class="checkbox">
+                <label>
+                    <input type="checkbox" th:field="*{regenerateAttributes}" th:value="true"/>
+                    重新从 AI 生成设备属性
+                </label>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>名称 *</label>
+            <input class="form-control" th:field="*{name}"/>
+            <p class="text-danger" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">err</p>
+        </div>
+        <div class="form-group">
+            <label>型号</label>
+            <input class="form-control" th:field="*{model}"/>
+        </div>
+        <div class="form-group">
+            <label>序列号</label>
+            <input class="form-control" th:field="*{serialNo}"/>
+        </div>
+        <div class="form-group">
+            <label>备注</label>
+            <textarea class="form-control" th:field="*{remark}"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit" th:text="${edit} ? '更新' : '创建'">提交</button>
+        <a class="btn btn-link" th:href="@{/drone}">返回列表</a>
+    </form>
+</div>
+</body>
+</html>

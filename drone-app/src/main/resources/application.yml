@@ -1,0 +1,39 @@
+app:
+  datasource:
+    sqlite-path: ${DRONE_DB_PATH:./data/drone.db}
+  ai:
+    mode: mock
+    http-url: ""
+    http-bearer: ""
+
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  thymeleaf:
+    cache: false
+  datasource:
+    name: dronedb
+    type: com.alibaba.druid.pool.DruidDataSource
+    druid:
+      initial-size: 1
+      min-idle: 1
+      max-active: 8
+    driver-class-name: org.sqlite.JDBC
+    url: jdbc:sqlite:${app.datasource.sqlite-path}
+    platform: sqlite
+    initialization-mode: always
+
+mybatis:
+  mapper-locations: classpath:mybatis/mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    com.md.drone: INFO

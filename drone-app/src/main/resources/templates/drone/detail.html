@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="'#' + ${drone.id}">详情</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/3.3.7/css/bootstrap.min.css}"/>
+</head>
+<body>
+<div th:replace="fragments/layout :: header"></div>
+<div class="container" th:object="${drone}">
+    <h2>无人机 <span th:text="*{id}">1</span></h2>
+    <p th:if="${message}" class="alert alert-success" th:text="${message}">成功</p>
+    <dl class="dl-horizontal">
+        <dt>名称</dt>
+        <dd th:text="*{name}">n</dd>
+        <dt>型号</dt>
+        <dd th:text="*{model}">m</dd>
+        <dt>序列号</dt>
+        <dd th:text="*{serialNo}">s</dd>
+        <dt>备注</dt>
+        <dd th:text="*{remark}">r</dd>
+    </dl>
+    <h4>AI 属性 (JSON)</h4>
+    <pre th:text="*{attributesJson}">{}</pre>
+    <a class="btn btn-default" th:href="@{/drone}">返回列表</a>
+    <a class="btn btn-info" th:href="@{/drone/{id}/edit(id=*{id})}">编辑</a>
+</div>
+</body>
+</html>

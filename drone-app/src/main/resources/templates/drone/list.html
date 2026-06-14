@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>无人机列表</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/3.3.7/css/bootstrap.min.css}"/>
+</head>
+<body>
+<div th:replace="fragments/layout :: header"></div>
+<div class="container">
+    <h2>无人机</h2>
+    <p th:if="${message}" class="alert alert-success" th:text="${message}">成功</p>
+    <form class="form-inline" th:action="@{/drone}" method="get">
+        <div class="form-group">
+            <input name="name" th:value="${name}" class="form-control" placeholder="按名称"/>
+        </div>
+        <button class="btn btn-default" type="submit">搜索</button>
+        <a class="btn btn-primary" th:href="@{/drone/new}">新建</a>
+    </form>
+    <table class="table table-striped" style="margin-top:1em">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>名称</th>
+            <th>型号</th>
+            <th>更新</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="d : ${drones}">
+            <td th:text="${d.id}">1</td>
+            <td th:text="${d.name}">n</td>
+            <td th:text="${d.model}">m</td>
+            <td th:text="${d.updatedAt}">t</td>
+            <td>
+                <a class="btn btn-xs btn-default" th:href="@{/drone/{id}(id=${d.id})}">查看</a>
+                <a class="btn btn-xs btn-info" th:href="@{/drone/{id}/edit(id=${d.id})}">编辑</a>
+                <form th:action="@{/drone/{id}/delete(id=${d.id})}" method="post" style="display:inline"
+                      th:onsubmit="return confirm('确定删除?');">
+                    <button class="btn btn-xs btn-danger" type="submit">删除</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

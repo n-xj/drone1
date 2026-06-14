@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: "jdbc:sqlite::memory:"
+    platform: sqlite
+    driver-class-name: org.sqlite.JDBC
+    initialization-mode: always
+    name: testdrone
+    type: com.alibaba.druid.pool.DruidDataSource
+    druid:
+      min-idle: 1
+      max-active: 2
+app:
+  ai:
+    mode: mock
+
